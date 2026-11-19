@@ -80,7 +80,7 @@ body {
 .pc-left {
   left: 0;
   flex-direction: column;
-  gap: 40px;
+  gap: 30px;
 }
 .pc-left-logo,
 .pc-left-cta {
@@ -88,7 +88,8 @@ body {
   max-width: 300px;
 }
 .pc-left-logo img {
-  width: 100%;
+  width: 90%;
+  margin: 0 auto;
 }
 
 // 右：INDEX
@@ -97,7 +98,7 @@ body {
 }
 .pc-index {
   width: calc(100% - 48px);
-  max-width: 360px;
+  max-width: 420px;
   color: $cl-winter-blue;
   // ベースの p / span 色指定を上書き
   p,
@@ -146,7 +147,7 @@ body {
 .pc-index-link-number {
   flex-shrink: 0;
   margin-right: 16px;
-  font-size: $font-size-m-plus;
+  font-size: $font-size-m;
   font-style: italic;
 }
 .pc-index-link-title {

@@ -168,7 +168,7 @@
   background: $cl-winter-navy; // 上部の空色〜ドームは eventList.svg 側に含まれる
 }
 .lp-eventlist-title {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   line-height: $lineheight-zero;
   img {
     display: block;
@@ -203,6 +203,14 @@
   }
   &:nth-child(n + 3) {
     border-top: 2px dashed $cl-winter-dash;
+  }
+}
+// サムネイル（クリックで詳細へ）
+.lp-eventlist-item-img {
+  display: block;
+  transition: opacity 0.2s;
+  &:hover {
+    opacity: 0.8;
   }
 }
 .lp-eventlist-item-img img {

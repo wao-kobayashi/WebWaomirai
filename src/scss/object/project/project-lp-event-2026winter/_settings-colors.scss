@@ -9,7 +9,7 @@ $cl-winter-navy-dark: #0d267a; // FV表の枠線
 $cl-winter-text: #262626; // 本文
 $cl-winter-line: #06c755; // LINEボタン
 $cl-winter-price: #ff762b; // 「無料」
-$cl-winter-dash: #a19773; // イベント一覧の区切り点線
+$cl-winter-dash: #cdc3a1; // イベント一覧の区切り点線
 
 // 科目カラー（一覧タグ / 詳細タブ・ラベル）
 $winter-subjects: (
@@ -62,6 +62,7 @@ $categories: (
   "economy": (
     main-color: $cl-economy,
     sp-main-color: $cl-economy,
-    pale-color: #eaf6ff, // 例: テキストカラー,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+    pale-color: #eaf6ff,
+    // 例: テキストカラー,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
   ),
 );

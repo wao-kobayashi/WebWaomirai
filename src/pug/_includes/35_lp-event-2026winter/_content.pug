@@ -80,7 +80,8 @@ html
         ul.lp-eventlist-grid
           each item in program
             li.lp-eventlist-item(class=`is-${item.category}`)
-              .lp-eventlist-item-img
+              //- サムネイルからも詳細へ移動（「詳細を見る」と同じリンク先。読み上げ・Tab移動は「詳細を見る」側に任せる）
+              a.lp-eventlist-item-img(href=`#${item.link}`, tabindex='-1', aria-hidden='true')
                 img(src=item.thumb_s, alt='')
               .lp-eventlist-item-tags
                 span.lp-eventlist-item-tag.is-subject= subjectLabels[item.category]
@@ -122,9 +123,8 @@ html
                 .lp-eventdetail-item-info-row
                   dt 対象
                   dd= item.target
-              .lp-eventdetail-item-text
-                each para in item.description
-                  p= para
+              //- 説明文は _data.pug に書いたHTMLをそのまま出力
+              .lp-eventdetail-item-text!= item.description
 
       //- 04 かんたん5STEPで参加可能（余白は 20_lp-parent-seminar-2026 基準）
       section.lp-steps
