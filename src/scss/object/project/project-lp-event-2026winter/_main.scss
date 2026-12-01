@@ -57,25 +57,18 @@
   border: 1px solid $cl-winter-navy-dark;
   margin: 0;
 }
-.lp-fv-info-cell-date {
-  padding: 9px 7px 12px !important;
-}
-
 .lp-fv-info-head {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
-  width: 74px;
+  width: 80px;
   border-radius: 10px 0 0 10px;
   background: $cl-winter-navy;
   color: $cl-white;
   font-size: $font-size-s;
   font-weight: 500;
   line-height: $lineheight-none;
-}
-.lp-fv-info-head-target {
-  font-size: $font-size-ss !important;
 }
 .lp-fv-info-cell {
   display: flex;
@@ -89,7 +82,8 @@
   background: $cl-white;
   color: $cl-winter-text;
   font-size: $font-size-ss-plus;
-  letter-spacing: 0.1em;
+  // 幅375px以上で「12/21(月)・12/22(火)・12/23(水)」が1行に収まる字間
+  letter-spacing: 0.05em;
   line-height: $lineheight-normal;
   &.is-price {
     align-items: center;
