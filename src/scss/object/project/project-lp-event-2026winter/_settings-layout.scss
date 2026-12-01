@@ -121,7 +121,7 @@ body {
   margin-left: 12px;
 }
 .pc-index-list {
-  margin: 20px 0 0 !important;
+  margin: 16px 0 0 !important;
   padding: 0 !important;
   list-style: none;
 }
@@ -131,12 +131,11 @@ body {
 .pc-index-link {
   display: flex;
   align-items: center;
-  min-height: 56px;
-  padding: 8px 10px;
+  min-height: 54px;
+  padding: 6px 12px;
   border: 1px solid $cl-winter-blue;
   border-radius: 4px;
   background: $cl-white;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
   color: inherit;
   text-decoration: none;
   transition: transform 0.2s ease-in-out;
@@ -151,7 +150,7 @@ body {
   font-style: italic;
 }
 .pc-index-link-title {
-  font-size: $font-size-s;
+  font-size: calc($font-size-s - 1px);
   font-weight: 700;
   line-height: $lineheight-normal;
 }

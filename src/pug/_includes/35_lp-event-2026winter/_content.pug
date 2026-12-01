@@ -51,7 +51,7 @@ html
         .lp-fv-info
           dl.lp-fv-info-row
             dt.lp-fv-info-head 日時
-            dd.lp-fv-info-cell
+            dd.lp-fv-info-cell.lp-fv-info-cell-date
               |12/21(月)・12/22(火)・12/23(水)
               br
               |1/7(木)・1/8(金)
@@ -59,7 +59,7 @@ html
             dt.lp-fv-info-head 費用
             dd.lp-fv-info-cell.is-price 無料
           dl.lp-fv-info-row
-            dt.lp-fv-info-head 対象
+            dt.lp-fv-info-head.lp-fv-info-head-target 推奨学年
             dd.lp-fv-info-cell
               |小学3〜6年生、中学1〜3年生
               br
@@ -86,11 +86,13 @@ html
               .lp-eventlist-item-tags
                 span.lp-eventlist-item-tag.is-subject= subjectLabels[item.category]
                 span.lp-eventlist-item-tag.is-target= item.list_target
+              //- タイトルからも詳細へ移動（見た目は変えず、タップしそうな箇所にリンクを追加。読み上げ・Tab移動は「詳細を見る」側に任せる）
               p.lp-eventlist-item-title
-                each line, i in item.list_title
-                  if i > 0
-                    br
-                  | #{line}
+                a.lp-eventlist-item-title-link(href=`#${item.link}`, tabindex='-1')
+                  each line, i in item.list_title
+                    if i > 0
+                      br
+                    | #{line}
               //- 日付と時刻を「(曜日)」の直後で分けて、狭い画面では日付の後ろで折り返せるようにする
               //- （データ側の日付と時刻の間はスペースあり・なしどちらでもOK）
               - const listDate = item.list_date.trim().match(/^(.*?\))\s*(.*)$/) || [null, item.list_date, '']
@@ -121,10 +123,13 @@ html
                     span.lp-eventdetail-item-info-date= item.date
                     span.lp-eventdetail-item-info-time= item.time
                 .lp-eventdetail-item-info-row
-                  dt 対象
+                  dt 推奨学年
                   dd= item.target
               //- 説明文は _data.pug に書いたHTMLをそのまま出力
               .lp-eventdetail-item-text!= item.description
+              //- 補足（27_lp-event-2026summer と同じグレーの注記）
+              if item.note
+                p.lp-eventdetail-item-note= item.note
 
       //- 04 かんたん5STEPで参加可能（余白は 20_lp-parent-seminar-2026 基準）
       section.lp-steps
@@ -173,7 +178,7 @@ html
                 img(src=ImgIcnStep03, alt='')
             h3.lp-steps-box-title Zoomをインストール
             .lp-steps-box-text
-              p お手持ちの端末にzoomのインストールをお願いします。パソコンまたはタブレットが推奨です
+              p お手持ちの端末にZoomのインストールをお願いします。パソコンまたはタブレットが推奨です。
           li.lp-steps-box
             .lp-steps-box-head
               .lp-steps-box-head-step
@@ -279,7 +284,7 @@ html
       .pc-index
         .pc-index-title
           p.pc-index-title-eng INDEX
-          p.pc-index-title-jpn オンライン授業一覧
+          p.pc-index-title-jpn イベント一覧
         ol.pc-index-list
           each item in program
             li.pc-index-item

@@ -57,6 +57,10 @@
   border: 1px solid $cl-winter-navy-dark;
   margin: 0;
 }
+.lp-fv-info-cell-date {
+  padding: 9px 7px 12px !important;
+}
+
 .lp-fv-info-head {
   display: flex;
   justify-content: center;
@@ -69,6 +73,9 @@
   font-size: $font-size-s;
   font-weight: 500;
   line-height: $lineheight-none;
+}
+.lp-fv-info-head-target {
+  font-size: $font-size-ss !important;
 }
 .lp-fv-info-cell {
   display: flex;
@@ -189,6 +196,9 @@
   background: $cl-white;
   list-style: none;
   overflow: hidden;
+  // 日付の改行判定に使う（.lp-eventlist-item-date の @container）
+  // カードごとだと左列が境界線のぶん狭く、左右で判定がずれるため一覧全体の幅で判定する
+  container: eventlist / inline-size;
 }
 .lp-eventlist-item {
   display: flex;
@@ -255,18 +265,40 @@
   font-weight: 700;
   line-height: $lineheight-normal;
 }
+// タイトルのリンク（見た目はテキストのまま変えない）
+.lp-eventlist-item-title-link {
+  color: inherit !important;
+  text-decoration: none !important;
+  transition: opacity 0.2s;
+  &:hover {
+    opacity: 0.8;
+  }
+}
 .lp-eventlist-item-date {
   color: #333;
   font-size: $font-size-ss;
   line-height: $lineheight-comfortable;
-  // 日付・時刻はそれぞれ途中で改行させず、幅が足りないときだけ日付の後ろで折り返す
-  span {
-    display: inline-block;
-    color: inherit;
-  }
+  // 日付・時刻はそれぞれ途中で改行させない
+  // span {
+  //   display: inline-block;
+  //   color: inherit;
+  // }
+  // カード幅が狭いときは、全カードそろえて日付の後ろで改行する
+  // （折り返しを成り行きにすると、文字幅の広いカードだけ2行になってしまうため）
+  // 一番長い「12/23(水)20:00-20:45」が1行に収まらない一覧幅を基準にしている
+  // @container eventlist (max-width: 360px) {
+  //   span {
+  //     display: block;
+  //   }
+  // }
 }
 .lp-eventlist-item-date-day {
   // margin-right: 0.5em;
+  white-space: nowrap;
+}
+.lp-eventlist-item-date-time {
+  // margin-right: 0.5em;
+  white-space: nowrap;
 }
 .lp-eventlist-item-link {
   display: inline-flex;
@@ -358,14 +390,14 @@
 .lp-eventdetail-item-info-row {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: 12px;
   dt {
     flex-shrink: 0;
-    width: 46px;
+    width: 62px;
     padding: 2px 0 2px;
     border: 1px solid;
     border-radius: 5px;
-    font-size: $font-size-ss-plus;
+    font-size: 12px;
     font-weight: 700;
     line-height: $lineheight-comfortable;
     text-align: center;
@@ -397,6 +429,14 @@
   & + p {
     margin-top: 1.75em;
   }
+}
+
+// 説明文の下の補足（27_lp-event-2026summer の .summer-event-text span と同じ見た目）
+.lp-eventdetail-item-note {
+  margin: 20px 0 0;
+  color: $cl-graylight !important;
+  font-size: $font-size-s;
+  line-height: $lineheight-normal;
 }
 
 // 科目カラー
