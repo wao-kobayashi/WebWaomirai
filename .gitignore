@@ -3,3 +3,4 @@ dist/**
 !dist/**/
 !dist/**/images/**
 .DS_Store
+.claude/launch.json
