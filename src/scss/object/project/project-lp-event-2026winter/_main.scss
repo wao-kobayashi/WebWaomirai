@@ -1,0 +1,763 @@
+// ============================================================
+// 35_lp-event-2026winter メインスタイル
+//   01 ヘッダー・FV / 02 イベント一覧 / 03 イベント詳細
+//   04 かんたん5STEP / 05 よくある質問 / 06 ワオ未来塾について / 07 フッター
+// ============================================================
+
+// ############################################################
+// 01 ヘッダー・FV
+// ############################################################
+
+// ============================================================
+// ヘッダー（PC左カラムが消える幅以下でのみ表示）
+// ============================================================
+.lp-header {
+  display: none;
+  @include responsive-style($breakpoint-tablet) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 47px;
+    background: $cl-white;
+  }
+  img {
+    width: 45%;
+  }
+}
+
+// ============================================================
+// FV
+// ============================================================
+.lp-fv {
+  padding: 0 0 20px;
+}
+.lp-fv-img {
+  margin: 0;
+  line-height: $lineheight-zero;
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
+// 開催情報の表
+.lp-fv-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: calc(100% - 40px);
+  margin: 0 auto;
+}
+.lp-fv-info-row {
+  display: flex;
+  margin: 0;
+}
+.lp-fv-info-head,
+.lp-fv-info-cell {
+  border: 1px solid $cl-winter-navy-dark;
+  margin: 0;
+}
+.lp-fv-info-head {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 80px;
+  border-radius: 10px 0 0 10px;
+  background: $cl-winter-navy;
+  color: $cl-white;
+  font-size: $font-size-s;
+  font-weight: 500;
+  line-height: $lineheight-none;
+}
+.lp-fv-info-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-height: 36px;
+  padding: 9px 12px;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  background: $cl-white;
+  color: $cl-winter-text;
+  font-size: $font-size-ss-plus;
+  // 幅375px以上で「12/21(月)・12/22(火)・12/23(水)」が1行に収まる字間
+  letter-spacing: 0.05em;
+  line-height: $lineheight-normal;
+  &.is-price {
+    align-items: center;
+    color: $cl-winter-price;
+    font-size: $font-size-s;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+}
+
+// LINEボタン
+.lp-fv-cta {
+  width: calc(100% - 40px);
+  margin: 28px auto 0;
+}
+.lp-btn-line {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+  border-radius: 10px;
+  background: $cl-winter-line;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+  transition: opacity 0.2s;
+  &:hover {
+    opacity: 0.85;
+  }
+}
+.lp-btn-line-text {
+  color: $cl-white !important;
+  font-size: $font-size-l;
+  font-weight: 700;
+  line-height: $lineheight-none;
+}
+.lp-btn-line-icon {
+  position: absolute;
+  top: 50%;
+  right: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: $cl-white;
+  transform: translateY(-50%);
+  i {
+    color: $cl-winter-line;
+    font-size: $font-size-ss-plus;
+  }
+}
+
+// 紹介文
+.lp-fv-intro {
+  width: calc(100% - 40px);
+  margin: 54px auto 0;
+  p {
+    color: $cl-winter-text;
+    font-size: $font-size-l;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: $lineheight-very-relaxed;
+  }
+  p + p {
+    margin-top: 2em;
+  }
+}
+
+// ############################################################
+// 02 イベント一覧
+// ############################################################
+
+// ============================================================
+// イベント一覧
+//   余白は 19_lp-tankyu-week の SP（.lp-tkw-eventlist）を基準
+// ============================================================
+.lp-eventlist {
+  padding: 0 0 60px;
+  background: $cl-winter-navy; // 上部の空色〜ドームは eventList.svg 側に含まれる
+}
+.lp-eventlist-title {
+  margin: 0 0 6px;
+  line-height: $lineheight-zero;
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
+// カードのグリッド（2列、点線区切り）
+.lp-eventlist-grid {
+  display: grid;
+  // minmax(0, 1fr)：中身の幅に関係なく必ず2等分（1fr だと中身に押し広げられる）
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  width: calc(100% - 40px);
+  margin: -5px auto 0 !important;
+  padding: 0 !important;
+  border-radius: 10px;
+  background: $cl-white;
+  list-style: none;
+  overflow: hidden;
+  // 日付の改行判定に使う（.lp-eventlist-item-date の @container）
+  // カードごとだと左列が境界線のぶん狭く、左右で判定がずれるため一覧全体の幅で判定する
+  container: eventlist / inline-size;
+}
+.lp-eventlist-item {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 16px;
+  // iPhone SE（第1世代）など 374px 以下はカードの余白を詰める
+  @media screen and (max-width: 374px) {
+    padding: 16px 12px 14px;
+  }
+  &:nth-child(odd) {
+    border-right: 2px dashed $cl-winter-dash;
+  }
+  &:nth-child(n + 3) {
+    border-top: 2px dashed $cl-winter-dash;
+  }
+}
+// サムネイル（クリックで詳細へ）
+.lp-eventlist-item-img {
+  display: block;
+  transition: opacity 0.2s;
+  &:hover {
+    opacity: 0.8;
+  }
+}
+.lp-eventlist-item-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+// タグ（科目・対象）
+.lp-eventlist-item-tags {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0 0;
+}
+.lp-eventlist-item-tag {
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: $font-size-ss;
+  line-height: $lineheight-normal;
+  &.is-subject {
+    color: $cl-white;
+  }
+  &.is-target {
+    background: #f5f5f5;
+    color: #4d4d4d;
+    font-size: $font-size-sss-plus;
+  }
+}
+@each $key, $c in $winter-subjects {
+  .lp-eventlist-item.is-#{$key} .lp-eventlist-item-tag.is-subject {
+    background: map-get($c, list);
+  }
+}
+
+.lp-eventlist-item-title {
+  flex: 1;
+  margin: 10px 0 8px;
+  color: $cl-winter-text;
+  font-size: $font-size-m;
+  font-weight: 700;
+  line-height: $lineheight-normal;
+}
+// タイトルのリンク（見た目はテキストのまま変えない）
+.lp-eventlist-item-title-link {
+  color: inherit !important;
+  text-decoration: none !important;
+  transition: opacity 0.2s;
+  &:hover {
+    opacity: 0.8;
+  }
+}
+.lp-eventlist-item-date {
+  color: #333;
+  font-size: $font-size-ss;
+  line-height: $lineheight-comfortable;
+  // 日付・時刻はそれぞれ途中で改行させない
+  // span {
+  //   display: inline-block;
+  //   color: inherit;
+  // }
+  // カード幅が狭いときは、全カードそろえて日付の後ろで改行する
+  // （折り返しを成り行きにすると、文字幅の広いカードだけ2行になってしまうため）
+  // 一番長い「12/23(水)20:00-20:45」が1行に収まらない一覧幅を基準にしている
+  // @container eventlist (max-width: 360px) {
+  //   span {
+  //     display: block;
+  //   }
+  // }
+}
+.lp-eventlist-item-date-day {
+  // margin-right: 0.5em;
+  white-space: nowrap;
+}
+.lp-eventlist-item-date-time {
+  // margin-right: 0.5em;
+  white-space: nowrap;
+}
+.lp-eventlist-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: #333 !important;
+  font-size: $font-size-sss-plus;
+  text-decoration: none;
+  span {
+    color: #333;
+    text-decoration: underline;
+  }
+  i {
+    color: $cl-winter-navy;
+    font-size: $font-size-sss;
+  }
+}
+
+// ############################################################
+// 03 イベント詳細
+// ############################################################
+
+// ============================================================
+// イベント詳細
+//   余白は 19_lp-tankyu-week の SP（.lp-tkw-eventdetail）を基準
+// ============================================================
+.lp-eventdetail {
+  padding: 60px 0 70px;
+}
+.lp-eventdetail-item {
+  scroll-margin-top: 20px;
+  & + & {
+    margin-top: 30px;
+  }
+}
+
+// 科目タブ
+.lp-eventdetail-item-tab {
+  width: 125px;
+  margin: 0 0 -3px 50px;
+  padding: 6px 0 5px;
+  border: 3.6px solid $cl-white;
+  border-bottom: none;
+  border-radius: 11px 11px 0 0;
+  color: $cl-white;
+  font-size: $font-size-ss-plus;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: $lineheight-comfortable;
+  text-align: center;
+}
+
+.lp-eventdetail-item-box {
+  position: relative;
+  width: calc(100% - 40px);
+  margin: 0 auto;
+  padding: 30px 25px 50px;
+  border-radius: 18px;
+  background: $cl-white;
+}
+.lp-eventdetail-item-title {
+  margin: 0 0 20px;
+  color: $cl-winter-text;
+  font-size: $font-size-xl-plus;
+  font-weight: 700;
+  line-height: $lineheight-snug;
+}
+.lp-eventdetail-item-img {
+  margin: 0 0 25px;
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 870 / 579;
+    object-fit: cover;
+    border-radius: 18px;
+  }
+}
+
+// 日時・対象
+.lp-eventdetail-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 0 20px;
+  padding: 0 0 18px;
+  border-bottom: 1px dashed #ccc;
+}
+.lp-eventdetail-item-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  dt {
+    flex-shrink: 0;
+    width: 62px;
+    padding: 2px 0 2px;
+    border: 1px solid;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: $lineheight-comfortable;
+    text-align: center;
+  }
+  dd {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    color: $cl-winter-text;
+    font-size: $font-size-m;
+    line-height: $lineheight-comfortable;
+  }
+}
+.lp-eventdetail-item-info-date {
+  font-size: $font-size-xl;
+  font-weight: 700;
+  line-height: $lineheight-snug;
+}
+.lp-eventdetail-item-info-time {
+  font-size: calc($font-size-m + 1px);
+}
+
+.lp-eventdetail-item-text p {
+  color: $cl-winter-text;
+  font-size: $font-size-m;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: $lineheight-relaxed;
+  & + p {
+    margin-top: 1.75em;
+  }
+}
+
+// 説明文の下の補足（27_lp-event-2026summer の .summer-event-text span と同じ見た目）
+.lp-eventdetail-item-note {
+  margin: 20px 0 0;
+  color: $cl-graylight !important;
+  font-size: $font-size-s;
+  line-height: $lineheight-normal;
+}
+
+// 科目カラー
+@each $key, $c in $winter-subjects {
+  .lp-eventdetail-item.is-#{$key} {
+    .lp-eventdetail-item-tab {
+      background: map-get($c, detail);
+    }
+    .lp-eventdetail-item-info-row dt {
+      border-color: map-get($c, detail);
+      color: map-get($c, detail);
+    }
+  }
+}
+
+// ############################################################
+// 04 かんたん5STEP・05 よくある質問
+// ############################################################
+
+// ============================================================
+// かんたん5STEP / よくある質問
+//   余白は 20_lp-parent-seminar-2026（.join-5steps / .faq）を基準
+//   文字サイズ・色は Figma に合わせる
+// ============================================================
+
+// 共通の見出し（下に緑の短い線）
+.lp-section-title {
+  margin: 0 0 30px;
+  color: $cl-winter-text;
+  font-size: $font-size-xxl;
+  font-weight: 300;
+  letter-spacing: 2.5px;
+  line-height: $lineheight-normal;
+  text-align: center;
+  &::after {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 2px;
+    margin: 20px auto 0;
+    background: $cl-waogreen;
+  }
+}
+
+// ------------------------------------------------------------
+// かんたん5STEP
+// ------------------------------------------------------------
+.lp-steps {
+  padding: 75px 0;
+  background: $cl-graylightest;
+}
+.lp-steps-list {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+.lp-steps-box {
+  width: calc(100% - 30px);
+  margin: 0 auto 30px;
+  padding: 25px 0;
+  border-radius: $border-radius-middle;
+  background: $cl-white;
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+.lp-steps-box-head {
+  display: flex;
+  margin: 0 auto 20px;
+  > div {
+    flex: 1;
+  }
+}
+.lp-steps-box-head-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: $cl-winter-text;
+  font-size: $font-size-xl;
+  letter-spacing: 2px;
+  line-height: $lineheight-tight;
+  // 中央の縦線
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    height: 45px;
+    margin: auto;
+    background: $cl-graylight;
+  }
+  span {
+    display: block;
+    color: $cl-winter-text;
+    font-size: $font-size-xxxl;
+  }
+}
+.lp-steps-box-head-img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  img {
+    height: 60px;
+  }
+}
+.lp-steps-box-title {
+  margin: 0;
+  color: $cl-winter-text;
+  font-size: $font-size-xl;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: $lineheight-normal;
+  text-align: center;
+}
+.lp-steps-box-text {
+  width: calc(100% - 40px);
+  margin: 20px auto 0;
+  p {
+    color: $cl-gray;
+    font-size: $font-size-m-plus;
+    letter-spacing: 0.8px;
+    line-height: $lineheight-comfortable;
+  }
+  a {
+    color: $cl-gray;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+// ------------------------------------------------------------
+// よくある質問
+// ------------------------------------------------------------
+.lp-faq {
+  padding: 0 15px 75px;
+  background: $cl-graylightest;
+}
+.lp-faq-item {
+  margin: 0 auto 30px;
+  padding: 20px;
+  border-radius: $border-radius-middle;
+  background: $cl-white;
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+.lp-faq-q,
+.lp-faq-a {
+  display: flex;
+  gap: 25px;
+  margin: 0;
+}
+.lp-faq-q {
+  margin: 0 0 8px;
+  .lp-faq-mark {
+    color: $cl-waogreen;
+    font-size: $font-size-xxxl;
+  }
+  .lp-faq-body {
+    padding: 5px 0 0;
+    color: $cl-winter-text;
+    font-size: $font-size-l;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    line-height: $lineheight-snug;
+  }
+}
+.lp-faq-a {
+  .lp-faq-mark {
+    padding: 0 0 0 3px;
+    color: $cl-gray;
+    font-size: $font-size-xxl;
+  }
+  .lp-faq-body {
+    padding: 4px 0 0;
+    color: $cl-gray;
+    font-size: $font-size-m-plus;
+    letter-spacing: 0.8px;
+    line-height: $lineheight-relaxed;
+  }
+}
+.lp-faq-mark {
+  flex-shrink: 0;
+  width: 20px;
+  font-family: "Figtree", sans-serif;
+  font-weight: 500;
+  line-height: $lineheight-tight;
+}
+
+// ############################################################
+// 06 ワオ未来塾について・07 フッター
+// ############################################################
+
+// ============================================================
+// ワオ未来塾について / フッター
+//   余白は 33_lp-event-2026philosophy の SP（.p-about / .l-footer）を基準
+//   （33 は px() で 375px 基準のスケールのため、375px 時の値を固定値で採用）
+//   文字サイズ・色は Figma に合わせる
+// ============================================================
+$about-wrapper: 89.334%; // 33 の $wrapper-sp
+
+// ------------------------------------------------------------
+// ワオ未来塾について
+// ------------------------------------------------------------
+.lp-about {
+  padding: 60px 0 60px; // 33: .p-about margin-top 30 / .l-footer margin-top 50
+  background: $cl-white;
+}
+.lp-about-wrapper {
+  width: $about-wrapper;
+  margin: 0 auto;
+}
+.lp-about-title {
+  margin: 0;
+  color: #333;
+  font-size: $font-size-xxl;
+  font-weight: 700;
+  line-height: $lineheight-normal;
+  text-align: center;
+  letter-spacing: 2px;
+}
+.lp-about-logo {
+  width: 74.627%;
+  margin: 15px auto 0;
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+.lp-about-text {
+  color: #333;
+  font-size: $font-size-m;
+  line-height: $lineheight-relaxed;
+}
+.lp-about-logo + .lp-about-text {
+  margin-top: 25px;
+}
+.lp-about-text + .lp-about-text {
+  margin-top: 15px;
+}
+.lp-about-button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 60px;
+  margin: 30px auto 0;
+  border-radius: 10px;
+  background: $cl-waogreen;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+  transition: opacity 0.2s;
+  &:hover {
+    opacity: 0.85;
+  }
+  span {
+    color: $cl-white;
+    font-size: $font-size-l;
+    font-weight: 700;
+  }
+  i {
+    position: absolute;
+    top: 50%;
+    right: 25px;
+    width: 26px;
+    color: $cl-white;
+    font-size: $font-size-l;
+    text-align: center;
+    transform: translateY(-50%);
+  }
+}
+
+// ------------------------------------------------------------
+// フッター
+// ------------------------------------------------------------
+.lp-footer {
+  padding: 50px 0 130px; // 下は追従CTA分の余白
+  background: #333;
+}
+.lp-footer-wrapper {
+  width: $about-wrapper;
+  margin: 0 auto;
+}
+.lp-footer-logo {
+  width: 220px;
+  margin: 0 auto;
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+.lp-footer-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 40px 0 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+.lp-footer-item {
+  width: 50%;
+  margin: 0;
+  &:nth-child(n + 3) {
+    margin-top: 15px !important;
+  }
+}
+.lp-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  span {
+    color: $cl-white;
+    font-size: $font-size-s;
+  }
+  i {
+    color: $cl-white;
+    font-size: $font-size-ss;
+  }
+}
+.lp-footer-copy {
+  margin-top: 40px;
+  color: $cl-white;
+  font-size: $font-size-ss;
+  text-align: center;
+}

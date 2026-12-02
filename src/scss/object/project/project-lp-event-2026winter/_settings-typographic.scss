@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css?family=Noto+Sans+JP:400,500,700,900");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap");
+
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css");
+
+* {
+  color: $cl-black;
+  font-family: "Be Vietnam Pro", "Noto Sans JP", sans-serif;
+}
+// Font size variables
+//   ※ 2026summer の段階名を踏襲。間のサイズは「-plus」で追加（冬LPで使用）
+$font-size-sss: 10px;
+$font-size-sss-plus: 11px;
+$font-size-ss: 12px;
+$font-size-ss-plus: 13px;
+$font-size-s: 14px;
+$font-size-m: 15px;
+$font-size-m-plus: 16px;
+$font-size-l: 18px;
+$font-size-xl: 20px;
+$font-size-xl-plus: 23px;
+$font-size-xxl: 30px;
+$font-size-xxxl: 40px;
+$font-size-huge: 56px;
+
+/* line-height */
+
+//   ※ 2026summer の段階名を踏襲。冬LPで snug / comfortable / zero を追加
+$lineheight-zero: 0; // 画像だけを包む要素の下余白を消す用
+$lineheight-none: 1;
+$lineheight-tight: 1.25;
+$lineheight-snug: 1.4;
+$lineheight-normal: 1.5;
+$lineheight-comfortable: 1.7;
+$lineheight-relaxed: 1.75;
+$lineheight-very-relaxed: 2;
+
+/* title-underline */
+@mixin title-underline {
+  text-decoration: underline wavy;
+  text-decoration-color: $cl-title-underline;
+}
+
+:root {
+  /* PC用（デザイン基準幅: 1200px）*/
+  --px: min(1.5px, calc(100vw / 1200));
+  @include responsive-style(1000px) {
+    --px: min(2px, calc(100vw / 375));
+  }
+}
+
+@mixin catch-copytitle {
+  font-size: min(44px, calc(36 * var(--px)));
+  @include responsive-style(768px) {
+    font-size: calc(40 * var(--px));
+  }
+}
+
+@mixin catch-copytitle-intro {
+  font-size: min(44px, calc(36 * var(--px)));
+  @include responsive-style(768px) {
+    font-size: calc(34 * var(--px));
+  }
+}

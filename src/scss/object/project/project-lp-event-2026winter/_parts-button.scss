@@ -1,0 +1,69 @@
+.btn-cta {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 30px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: $border-radius-full;
+  color: $cl-white;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  @include gradient-waoorange;
+  transition: 0.2s ease-in-out;
+  gap: 14px;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  width: 80%;
+  border: 2px solid $cl-white;
+  .btn-cta-text {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: $cl-white;
+    font-size: $font-size-l;
+    font-weight: 300;
+    line-height: $lineheight-normal;
+    letter-spacing: 0.3px;
+    text-align: center;
+    padding: 0 10px;
+  }
+  .btn-cta-line {
+    display: block;
+    height: 20px;
+    width: 1px;
+    background: $cl-white;
+    opacity: 0.5;
+  }
+  .btn-cta-icn {
+    font-size: 19px;
+    width: 10px;
+    color: $cl-white;
+  }
+}
+
+// 追従CTA（SPのみ。PCは左カラムにボタンを表示するので非表示）
+.fixed-btn-container {
+  display: none;
+  @include responsive-style($breakpoint-tablet) {
+    display: block;
+    position: fixed;
+    right: 0;
+    bottom: 20px;
+    left: 0;
+    z-index: 50;
+    width: calc(100% - 40px);
+    max-width: calc($maincontentWidth - 40px);
+    margin: auto;
+  }
+}
+
+.btn-cta-note {
+  text-align: center;
+  font-size: 13px;
+  color: $cl-graylight;
+  margin: 15px auto 0;
+}
