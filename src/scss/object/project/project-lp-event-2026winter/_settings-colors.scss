@@ -14,8 +14,8 @@ $cl-winter-dash: #cdc3a1; // イベント一覧の区切り点線
 // 科目カラー（一覧タグ / 詳細タブ・ラベル）
 $winter-subjects: (
   "math": (
-    list: #f67d82,
-    detail: #f67d82,
+    list: $cl-math,
+    detail: $cl-math,
   ),
   "science": (
     list: #b6d43e,
