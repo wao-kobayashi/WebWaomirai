@@ -76,10 +76,13 @@ html
           img(src=ImgEventList, alt='イベント一覧 ※複数イベント申し込み可能です')
         ul.lp-eventlist-grid
           each item in program
-            li.lp-eventlist-item(class=`is-${item.category}`)
+            li.lp-eventlist-item(class=[`is-${item.category}`, item.closed && 'is-closed'])
               //- サムネイルからも詳細へ移動（「詳細を見る」と同じリンク先。読み上げ・Tab移動は「詳細を見る」側に任せる）
               a.lp-eventlist-item-img(href=`#${item.link}`, tabindex='-1', aria-hidden='true')
                 img(src=item.thumb_s, alt='')
+                //- 終了した授業はサムネイルに小さく「終了しました」を重ねる
+                if item.closed
+                  span.lp-closed-overlay.is-small 終了しました
               .lp-eventlist-item-tags
                 span.lp-eventlist-item-tag.is-subject= subjectLabels[item.category]
                 span.lp-eventlist-item-tag.is-target= item.list_target
@@ -103,7 +106,7 @@ html
       //- 03 イベント詳細
       section.lp-eventdetail
         each item in program
-          article.lp-eventdetail-item(class=`is-${item.category}`, id=item.link)
+          article.lp-eventdetail-item(class=[`is-${item.category}`, item.closed && 'is-closed'], id=item.link)
             p.lp-eventdetail-item-tab= item.head_tag
             .lp-eventdetail-item-box
               h3.lp-eventdetail-item-title
@@ -113,6 +116,9 @@ html
                   | #{line}
               .lp-eventdetail-item-img
                 img(src=item.thumb, alt='')
+                //- 終了した授業は画像に「終了しました」を重ねる
+                if item.closed
+                  span.lp-closed-overlay 終了しました
               dl.lp-eventdetail-item-info
                 .lp-eventdetail-item-info-row
                   dt 日時

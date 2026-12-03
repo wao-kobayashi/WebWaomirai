@@ -446,6 +446,35 @@
   }
 }
 
+// ============================================================
+// 終了した授業の「終了しました」オーバーレイ
+//   詳細：画像全体に重ねる / 一覧：サムネイルに小さく重ねる（.is-small）
+// ============================================================
+.lp-eventlist-item-img,
+.lp-eventdetail-item-img {
+  position: relative;
+}
+.lp-closed-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.6);
+  color: $cl-white;
+  font-size: $font-size-xl-plus;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: $lineheight-snug;
+  pointer-events: none;
+  &.is-small {
+    border-radius: 9px;
+    font-size: $font-size-ss;
+    letter-spacing: 0.05em;
+  }
+}
+
 // ############################################################
 // 04 かんたん5STEP・05 よくある質問
 // ############################################################
