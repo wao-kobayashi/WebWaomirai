@@ -51,7 +51,7 @@ html
         .lp-fv-info
           dl.lp-fv-info-row
             dt.lp-fv-info-head 日時
-            dd.lp-fv-info-cell 1/7(木)・1/8(金)
+            dd.lp-fv-info-cell 2027/1/7(木)・1/8(金)
           dl.lp-fv-info-row
             dt.lp-fv-info-head 費用
             dd.lp-fv-info-cell.is-price 無料
@@ -75,37 +75,50 @@ html
         h2.lp-eventlist-title
           img(src=ImgEventList, alt='イベント一覧 ※複数イベント申し込み可能です')
         ul.lp-eventlist-grid
-          each item in program
+          //- 終了した授業は一覧にも出さない（一覧に「終了しました」付きで残したいときは .filter を外す）
+          each item in program.filter((p) => !p.closed)
             li.lp-eventlist-item(class=[`is-${item.category}`, item.closed && 'is-closed'])
-              //- サムネイルからも詳細へ移動（「詳細を見る」と同じリンク先。読み上げ・Tab移動は「詳細を見る」側に任せる）
-              a.lp-eventlist-item-img(href=`#${item.link}`, tabindex='-1', aria-hidden='true')
-                img(src=item.thumb_s, alt='')
-                //- 終了した授業はサムネイルに小さく「終了しました」を重ねる
-                if item.closed
+              //- 終了した授業は詳細を出さないので、サムネイル・タイトル・「詳細を見る」のリンクを外す
+              if item.closed
+                //- サムネイルに小さく「終了しました」を重ねる
+                .lp-eventlist-item-img
+                  img(src=item.thumb_s, alt='')
                   span.lp-closed-overlay.is-small 終了しました
+              else
+                //- サムネイルからも詳細へ移動（「詳細を見る」と同じリンク先。読み上げ・Tab移動は「詳細を見る」側に任せる）
+                a.lp-eventlist-item-img(href=`#${item.link}`, tabindex='-1', aria-hidden='true')
+                  img(src=item.thumb_s, alt='')
               .lp-eventlist-item-tags
                 span.lp-eventlist-item-tag.is-subject= subjectLabels[item.category]
                 span.lp-eventlist-item-tag.is-target= item.list_target
               //- タイトルからも詳細へ移動（見た目は変えず、タップしそうな箇所にリンクを追加。読み上げ・Tab移動は「詳細を見る」側に任せる）
               p.lp-eventlist-item-title
-                a.lp-eventlist-item-title-link(href=`#${item.link}`, tabindex='-1')
+                if item.closed
                   each line, i in item.list_title
                     if i > 0
                       br
                     | #{line}
+                else
+                  a.lp-eventlist-item-title-link(href=`#${item.link}`, tabindex='-1')
+                    each line, i in item.list_title
+                      if i > 0
+                        br
+                      | #{line}
               //- 日付と時刻を「(曜日)」の直後で分けて、狭い画面では日付の後ろで折り返せるようにする
               //- （データ側の日付と時刻の間はスペースあり・なしどちらでもOK）
               - const listDate = item.list_date.trim().match(/^(.*?\))\s*(.*)$/) || [null, item.list_date, '']
               p.lp-eventlist-item-date
                 span.lp-eventlist-item-date-day= listDate[1]
                 span.lp-eventlist-item-date-time= listDate[2]
-              a.lp-eventlist-item-link(href=`#${item.link}`)
-                i.fa-solid.fa-chevron-down
-                span 詳細を見る
+              if !item.closed
+                a.lp-eventlist-item-link(href=`#${item.link}`)
+                  i.fa-solid.fa-chevron-down
+                  span 詳細を見る
 
       //- 03 イベント詳細
       section.lp-eventdetail
-        each item in program
+        //- 詳細は開催前の授業のみ（終了した授業は一覧にだけ残す）
+        each item in program.filter((p) => !p.closed)
           article.lp-eventdetail-item(class=[`is-${item.category}`, item.closed && 'is-closed'], id=item.link)
             p.lp-eventdetail-item-tab= item.head_tag
             .lp-eventdetail-item-box
@@ -116,7 +129,7 @@ html
                   | #{line}
               .lp-eventdetail-item-img
                 img(src=item.thumb, alt='')
-                //- 終了した授業は画像に「終了しました」を重ねる
+                //- 終了した授業は画像に「終了しました」を重ねる（いまは詳細に出していないが、戻すときのために残す）
                 if item.closed
                   span.lp-closed-overlay 終了しました
               dl.lp-eventdetail-item-info
@@ -128,11 +141,34 @@ html
                 .lp-eventdetail-item-info-row
                   dt 推奨学年
                   dd= item.target
-              //- 説明文は _data.pug に書いたHTMLをそのまま出力
+              //- イベント概要（説明文は _data.pug に書いたHTMLをそのまま出力）
+              h4.lp-eventdetail-item-subtitle イベント概要
               .lp-eventdetail-item-text!= item.description
               //- 補足（27_lp-event-2026summer と同じグレーの注記）
               if item.note
                 p.lp-eventdetail-item-note= item.note
+              //- こんな子におすすめ（余白などは 32_lp-family-2026-11november 基準）
+              if item.recommend && item.recommend.length
+                .lp-eventdetail-item-recommend
+                  h4.lp-eventdetail-item-subtitle こんな子におすすめ
+                  ul.lp-eventdetail-item-recommend-list
+                    each text in item.recommend
+                      li= text
+              //- 担当講師（余白などは 32_lp-family-2026-11november 基準）
+              if item.teacher
+                .lp-eventdetail-item-teacher
+                  h4.lp-eventdetail-item-subtitle 担当講師
+                  .lp-eventdetail-item-teacher-body
+                    .lp-eventdetail-item-teacher-img
+                      img(src=item.teacher.img, alt='')
+                    .lp-eventdetail-item-teacher-info
+                      p.lp-eventdetail-item-teacher-name= item.teacher.name
+                      p.lp-eventdetail-item-teacher-comment= item.teacher.comment
+              //- 申込ボタン（ページ内共通のLINEボタン）と補足。終了した授業には出さない
+              if !item.closed
+                .lp-eventdetail-item-cta
+                  +btn-line
+                  p.btn-cta-note ※複数テーマの申し込みも可能です
 
       //- 04 かんたん5STEPで参加可能（余白は 20_lp-parent-seminar-2026 基準）
       section.lp-steps
@@ -289,7 +325,8 @@ html
           p.pc-index-title-eng INDEX
           p.pc-index-title-jpn イベント一覧
         ol.pc-index-list
-          each item in program
+          //- INDEXは詳細へのリンクなので、詳細がある（終了していない）授業のみ
+          each item in program.filter((p) => !p.closed)
             li.pc-index-item
               a.pc-index-link(href=`#${item.link}`)
                 span.pc-index-link-number #{item.item_number}

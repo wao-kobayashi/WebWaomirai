@@ -433,6 +433,79 @@
   line-height: $lineheight-normal;
 }
 
+// 小見出し（イベント概要・こんな子におすすめ・担当講師）
+.lp-eventdetail-item-subtitle {
+  margin: 0 0 12px;
+  color: $cl-winter-text;
+  font-size: $font-size-l;
+  font-weight: 700;
+  line-height: $lineheight-normal;
+}
+
+// こんな子におすすめ（32_lp-family-2026-11november 基準）
+.lp-eventdetail-item-recommend {
+  margin: 70px 0 0;
+}
+.lp-eventdetail-item-recommend-list {
+  margin: 0 !important;
+  padding: 0 !important;
+  li {
+    display: flex; // 「・」とテキストを横並びに。2行目以降はテキストの頭で揃う
+    align-items: baseline;
+    gap: 4px;
+    list-style: none;
+    color: $cl-winter-text;
+    font-size: $font-size-m;
+    line-height: $lineheight-relaxed;
+    &::before {
+      content: "・";
+      flex-shrink: 0;
+    }
+  }
+}
+
+// 担当講師（32_lp-family-2026-11november の SP 基準）
+.lp-eventdetail-item-teacher {
+  margin: 60px 0 0;
+}
+.lp-eventdetail-item-teacher-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.lp-eventdetail-item-teacher-img {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: $border-radius-middle;
+  overflow: hidden;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.lp-eventdetail-item-teacher-info {
+  flex: 1;
+}
+.lp-eventdetail-item-teacher-name {
+  margin: 0 0 4px;
+  color: $cl-winter-text;
+  font-size: $font-size-m;
+  font-weight: 700;
+}
+.lp-eventdetail-item-teacher-comment {
+  color: $cl-gray;
+  font-size: $font-size-s;
+  line-height: $lineheight-relaxed;
+}
+
+// 申込ボタン（ページ内共通の .lp-btn-line。補足の .btn-cta-note は _parts-button.scss）
+.lp-eventdetail-item-cta {
+  margin: 60px 0 0;
+}
+
 // 科目カラー
 @each $key, $c in $winter-subjects {
   .lp-eventdetail-item.is-#{$key} {
