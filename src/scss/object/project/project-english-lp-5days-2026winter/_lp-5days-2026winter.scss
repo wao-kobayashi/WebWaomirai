@@ -987,6 +987,17 @@ footer {
     color: $cl-graylight;
     @include font-size-ss;
   }
+  .footer-clarity{
+    width: calc(100% - 50px);
+    color: #999;
+    text-align: left;
+    margin: 20px auto 0;
+    @include font-size-s;
+    line-height: $lineheight-normal;
+    a{
+      color: inherit;
+    }
+  }
 }
 
 //////////////////////
